@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #ffffff;
+
+            /* Derived accents (same colors) */
+            --accent: rgba(255, 255, 255, 0.08);
+            --gradient: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.25),
+                    rgba(255, 255, 255, 0.05),
+                    rgba(255, 255, 255, 0.18));
+
+            --radius-lg: 28px;
+            --radius-md: 20px;
+            --radius-sm: 14px;
+        }
+
+        body.light {
+            --primary: #ffffff;
+            --secondary: #0a192f;
+            --accent: rgba(0, 0, 0, 0.08);
+            --gradient: linear-gradient(135deg,
+                    rgba(0, 0, 0, 0.15),
+                    rgba(0, 0, 0, 0.05),
+                    rgba(0, 0, 0, 0.12));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--primary);
+            color: var(--secondary);
+            transition: .3s;
+            
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ---------- CONTAINER ---------- */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ---------- NAV ---------- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: .8rem 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gradient);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.6rem;
+        }
+
+        nav h1 {
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary);
+            opacity: .85;
+        }
+
+        nav a:hover {
+            opacity: 1
+        }
+
+        /* ---------- ACTIONS ---------- */
+        .nav-actions {
+            display: flex;
+            gap: .7rem;
+            align-items: center;
+        }
+
+        .toggle {
+            background: var(--gradient);
+            border: none;
+            color: var(--secondary);
+            padding: .5rem .8rem;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        /* ---------- HAMBURGER ---------- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 22px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 10px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            right: 1.5rem;
+            top: 95px;
+            background: var(--gradient);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: .6rem 0;
+        }
+
+        /* ---------- SECTIONS ---------- */
+        section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: .8s ease;
+        }
+
+        section.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        h2 {
+            font-size: 2.3rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            opacity: .7;
+            margin: 1rem 0 3rem;
+        }
+
+        /* ---------- ABOUT ---------- */
+        .about-box {
+            max-width: 720px;
+            margin: auto;
+            background: var(--gradient);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .typing {
+            font-size: 1.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 2px solid var(--secondary);
+            width: 0;
+            animation: typing 4s steps(40, end) forwards, blink .7s infinite;
+        }
+
+        @keyframes typing {
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent
+            }
+        }
+
+        /* ---------- CAROUSEL ---------- */
+        .carousel {
+            overflow: hidden;
+        }
+
+        .track {
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            animation: slide 25s linear infinite;
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .card {
+            min-width: 240px;
+            padding: 2.3rem;
+            background: var(--gradient);
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        /* ---------- CONTACT ---------- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-box {
+            background: var(--gradient);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: .9rem 1rem;
+            margin-top: .8rem;
+            border: none;
+            border-radius: var(--radius-sm);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 1rem;
+            padding: .9rem;
+            border: none;
+            border-radius: 999px;
+            background: var(--secondary);
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ---------- MODAL ---------- */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-box {
+            background: var(--gradient);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            opacity: .7;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media(max-width:768px) {
+            nav ul {
+                display: none
+            }
+
+            .hamburger {
+                display: flex
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container nav-inner">
+            <h1>PORTFOLIO</h1>
+
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="toggle" onclick="toggleTheme()">🌓</button>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#about" onclick="toggleMenu()">About</a>
+                <a href="#skills" onclick="toggleMenu()">Skills</a>
+                <a href="#projects" onclick="toggleMenu()">Projects</a>
+                <a href="#contact" onclick="toggleMenu()">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p class="subtitle">Who I am & what I do</p>
+            <div class="about-box">
+                <p class="typing">I design and build clean, modern, and responsive websites.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Skills</h2>
+            <p class="subtitle">Technologies I use</p>
+            <div class="carousel">
+                <div class="track">
+                    <div class="card">HTML</div>
+                    <div class="card">CSS</div>
+                    <div class="card">JavaScript</div>
+                    <div class="card">Responsive Design</div>
+                    <div class="card">Git</div>
+                    <div class="card">HTML</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <p class="subtitle">Selected work</p>
+            <div class="carousel">
+                <div class="track">
+                    <div class="card" onclick="openModal('Portfolio Website')">Portfolio Website</div>
+                    <div class="card" onclick="openModal('Landing Page')">Landing Page</div>
+                    <div class="card" onclick="openModal('Web App')">Web App</div>
+                    <div class="card" onclick="openModal('School System')">School System</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Contact</h2>
+            <p class="subtitle">Let’s build something together</p>
+            <div class="contact-grid">
+                <div class="form-box">
+                    <input placeholder="Name">
+                    <input placeholder="Email">
+                    <textarea placeholder="Message"></textarea>
+                    <button>Send Message</button>
+                </div>
+                <div class="form-box">
+                    <h3>Newsletter</h3>
+                    <input placeholder="Email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>© 2025 Portfolio</footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h3 id="modalTitle"></h3>
+            <p>This project demonstrates my design and development skills.</p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const m = document.getElementById("mobileMenu");
+            m.style.display = m.style.display === "block" ? "none" : "block";
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("light");
+        }
+
+        function openModal(title) {
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("modal").style.display = "flex";
+        }
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+        }
+
+        // Scroll reveal
+        const sections = document.querySelectorAll("section");
+        const reveal = () => {
+            sections.forEach(s => {
+                if (s.getBoundingClientRect().top < window.innerHeight - 100) {
+                    s.classList.add("show");
+                }
+            });
+        };
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+
+</body>
+
+</html>
